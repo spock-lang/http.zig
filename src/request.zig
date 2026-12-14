@@ -1229,7 +1229,7 @@ pub const State = struct {
     }
 
     fn readBody(self: *State, source: anytype) !bool {
-        const buf = self.body.?.data;
+        const buf = self.body.?.data[0..self.body_len];
         self.body_pos += try zig016HackRead(source, buf[self.body_pos..]);
         return (self.body_pos == self.body_len);
     }
